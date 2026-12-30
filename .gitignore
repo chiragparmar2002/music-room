@@ -1,0 +1,10 @@
+node_modules/
+extension/dist*/
+
+# Secrets never belong in this repo
+.env*
+*.pem
+
+supabase/.temp/
+supabase/.branches/
+.claude/settings.local.json
