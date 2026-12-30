@@ -1,0 +1,83 @@
+:root {
+  color-scheme: light dark;
+  --ink: light-dark(#17191e, #eceef2);
+  --muted: light-dark(#5b616d, #a0a6b3);
+  --page: light-dark(#ffffff, #17191e);
+  --raised: light-dark(#f2f3f6, #22252c);
+  --line: light-dark(#dcdfe5, #343842);
+  --accent: #ffb81c;
+  --on-accent: #17191e;
+  --online: light-dark(#137a4b, #58cf95);
+  --danger: light-dark(#b3261e, #ff9a91);
+  background: var(--page);
+}
+* { box-sizing: border-box; }
+/* On body, because Chrome shrinks the body text of extension pages to 75%. */
+body { font: 13px/1.45 system-ui, sans-serif; color: var(--ink); }
+body, h1, h2, p, ul { margin: 0; }
+ul { padding: 0; list-style: none; }
+main { display: flex; flex-direction: column; gap: 20px; min-height: 100vh; padding: 14px; }
+h1 { font-size: 16px; font-weight: 650; overflow-wrap: anywhere; }
+h2 { display: flex; justify-content: space-between; margin-bottom: 6px; font-size: 13px; font-weight: 650; }
+h2 .muted { font-weight: 400; }
+label { display: block; margin-bottom: 6px; font-weight: 650; }
+small { display: block; font-size: 12px; }
+.muted { color: var(--muted); }
+.grow { flex: 1; min-width: 0; overflow-wrap: anywhere; }
+
+button, input {
+  min-height: 34px; padding: 0 12px; border: 1px solid var(--line); border-radius: 8px;
+  font: inherit; color: inherit; background: var(--page);
+}
+button { font-weight: 550; cursor: pointer; }
+button:hover:enabled { background: var(--raised); }
+button:disabled { opacity: 0.55; cursor: default; }
+:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
+input { flex: 1; min-width: 0; }
+input::placeholder { color: var(--muted); }
+.primary, .primary:hover:enabled { color: var(--on-accent); background: var(--accent); border-color: transparent; }
+.primary:hover:enabled { filter: brightness(1.06); }
+.quiet { border-color: transparent; background: none; color: var(--muted); }
+.danger { color: var(--danger); border-color: currentColor; }
+.field { display: flex; gap: 8px; }
+
+.centered { align-items: center; justify-content: center; gap: 12px; text-align: center; }
+.centered p { max-width: 300px; }
+.bar { display: flex; align-items: center; gap: 4px; min-height: 34px; }
+.back { display: grid; place-items: center; width: 34px; padding: 0; margin-left: -8px; }
+.empty { padding: 16px; border: 1px dashed var(--line); border-radius: 10px; color: var(--muted); }
+.error { margin-top: 6px; color: var(--danger); }
+
+.list { margin: 0 -8px; }
+.row { display: flex; align-items: center; gap: 10px; width: 100%; min-height: 44px; padding: 4px 8px; }
+button.row { border-color: transparent; text-align: left; }
+button.row .muted { font-weight: 400; }
+.avatar {
+  display: grid; place-items: center; flex: none; width: 28px; height: 28px; border-radius: 50%;
+  object-fit: cover; background: var(--raised); font-size: 12px; font-weight: 650;
+}
+.status { color: var(--online); font-size: 12px; }
+.away > :not(.status) { opacity: 0.6; }
+.away .status { color: var(--muted); }
+
+.invite { padding: 12px; border-radius: 10px; background: var(--raised); }
+.invite button { flex: 1; }
+.invite > .muted { margin-top: 8px; font-size: 12px; }
+.code { margin-bottom: 10px; font: 600 22px/1.2 ui-monospace, Consolas, monospace; letter-spacing: 0.06em; user-select: all; }
+
+.account { display: flex; align-items: center; gap: 10px; margin-top: auto; padding-top: 12px; border-top: 1px solid var(--line); }
+.account .quiet { margin-right: -8px; }
+.leave { margin-top: auto; }
+.leave p { margin-bottom: 8px; }
+button.leave { align-self: flex-start; margin-left: -12px; }
+
+/* Appears late, so a quick connect or a short hiccup shows nothing. */
+.banner { padding: 8px 12px; border-radius: 8px; color: var(--on-accent); background: var(--accent); animation: reveal 0s 2.5s both; }
+@keyframes reveal { from { display: none; } }
+
+.bars { display: flex; align-items: flex-end; gap: 4px; height: 28px; }
+.bars i { width: 6px; height: 100%; border-radius: 3px; background: var(--accent); transform-origin: bottom; animation: bounce 0.9s ease-in-out infinite alternate; }
+.bars i:nth-child(2) { animation-delay: -0.5s; }
+.bars i:nth-child(3) { animation-delay: -0.2s; }
+@keyframes bounce { from { transform: scaleY(0.3); } }
+@media (prefers-reduced-motion: reduce) { .bars i { animation: none; } }

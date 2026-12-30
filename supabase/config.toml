@@ -1,0 +1,11 @@
+# Used by the Supabase CLI (local and in GitHub Actions).
+# The GitHub integration ignores auth and API settings for the live project, so
+# Google login and the signup hook are switched on in the dashboard instead.
+# See docs/setup.md.
+project_id = "music-room"
+
+[db]
+major_version = 17
+
+[db.seed]
+enabled = false

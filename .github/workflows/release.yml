@@ -1,0 +1,49 @@
+# Push a tag such as v0.1.0 to build the extension zip and attach it to a release.
+name: Release
+
+on:
+  push:
+    tags: ['v*']
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    defaults:
+      run:
+        working-directory: extension
+    env:
+      TAG: ${{ github.ref_name }}
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+          cache: npm
+          cache-dependency-path: extension/package-lock.json
+      - name: Check the version and Google client ID
+        run: |
+          version="v$(node -p "require('./package.json').version")"
+          if [ "$TAG" != "$version" ]; then
+            echo "::error::The tag is $TAG but extension/package.json says $version"
+            exit 1
+          fi
+          if [ -z "$(node -p "require('./backend.config.json').googleClientId")" ]; then
+            echo "::error::googleClientId is empty in extension/backend.config.json"
+            exit 1
+          fi
+      - run: npm ci
+      - run: npm run typecheck
+      - run: npm test
+      - run: npm run build
+      - name: Zip
+        run: |
+          mv dist team-music-room
+          zip -r "team-music-room-$TAG.zip" team-music-room
+      - name: Publish
+        run: gh release create "$TAG" "team-music-room-$TAG.zip" --title "$TAG" --generate-notes
+        env:
+          GH_TOKEN: ${{ github.token }}
